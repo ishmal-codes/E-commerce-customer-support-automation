@@ -20,8 +20,10 @@ Add these in **Vercel Project → Settings → Environment Variables** (for **Pr
 
 ### Recommended
 - `GEMINI_MODEL` = `gemini-3.5-flash-lite`
+- `GEMINI_MODEL_FALLBACKS` = `gemini-3.8-flash,gemini-2.5-flash`
 - `GROQ_MODEL` = `openai/gpt-oss-120b`
-- `LLM_TIMEOUT_MS` = `12000` (or `15000` for larger Groq models)
+- `GROQ_MODEL_FALLBACKS` = `openai/gpt-oss-20b,qwen/qwen3.8-27b`
+- `LLM_TIMEOUT_MS` = `12000` (capped at `18000` ms per provider so failover fits inside Vercel Hobby's `60s` `maxDuration`)
 - `SHOPIFY_API_VERSION` = `2026-01`
 
 ### Optional Integrations
@@ -51,7 +53,14 @@ curl -s -X POST https://YOUR_DOMAIN.vercel.app/api/chat \
 
 ---
 
-## 4. Troubleshooting
+## 4. LLM Troubleshooting
+- **Inspect `/api/health`:** Check the `llm` object (`gemini.configured`, `gemini.lastError`, `groq.configured`, `groq.lastError`). Error categories (`missing_key`, `invalid_key`, `model_not_found`, `rate_limited`, `timeout`, `bad_request`, `network`) tell you why a provider failed without exposing keys.
+- **Test keys & models locally:** Run `npx tsx scripts/diagnose-llm.ts` to list available models on your Groq/Gemini keys and test a minimal tool-enabled completion.
+- **Hobby plan timeout limits:** `vercel.json` sets `maxDuration: 60` for `/api/chat`. `serverConfig.llm.timeoutMs` caps each provider's budget at `18000` ms so Gemini -> Groq failover completes well inside the 60s limit.
+
+---
+
+## 5. Troubleshooting
 - **Timeouts (`504` / `503`):** `vercel.json` sets `maxDuration: 60` for `/api/chat`. If Groq/Gemini cold-starts slowly, increase `LLM_TIMEOUT_MS` to `15000`.
 - **Cold-start state loss on `/desk`:** Writable session state uses `os.tmpdir()` (`/tmp`) per serverless instance, which resets on cold starts. For durable cross-instance state, swap `getStorageAdapter()` in `src/server/storage.ts` to Vercel KV or Vercel Blob.
 - **429 Rate Limits:** `src/server/rateLimiter.ts` is best-effort per warm instance; adjust `RATE_LIMIT_MAX` and `RATE_LIMIT_WINDOW_MS` if needed.

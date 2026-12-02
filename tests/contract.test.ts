@@ -14,6 +14,7 @@ test("Contract: GET /api/health returns booleans only and storage mode", async (
   const body = (await res.json()) as Record<string, unknown>;
   assert.equal(body.ok, true);
   assert.equal(body.storage, "tmp-json");
+  assert.ok(body.llm && typeof body.llm === "object");
   assert.ok(body.integrations && typeof body.integrations === "object");
   assert.ok(body.knowledgeBase && typeof body.knowledgeBase === "object");
 });

@@ -5,7 +5,12 @@ import path from "node:path";
 import test from "node:test";
 import { detectLanguage } from "../src/server/language";
 import { detectEscalation } from "../src/server/escalation";
-import { generateAgentResponse } from "../src/server/llm";
+import {
+  cleanEnv,
+  computeProviderTimeoutMs,
+  parseModelList,
+} from "../src/server/config";
+import { categorizeLlmError, generateAgentResponse } from "../src/server/llm";
 import {
   getShopifyOrderById,
   mapFulfillmentStatus,
@@ -205,4 +210,45 @@ test("LLM failover routes to Groq when Gemini fails", async () => {
   assert.equal(res.providerUsed, "groq");
   assert.equal(res.text, "Hello from Groq fallback!");
   assert.equal(res.costMetrics?.totalTokens, 120);
+});
+
+test("LLM model fallback list, error categorization, and Hobby timeout budgeting", async () => {
+  assert.equal(cleanEnv('  "openai/gpt-oss-120b"  '), "openai/gpt-oss-120b");
+  assert.equal(cleanEnv("  'my-key' "), "my-key");
+  assert.deepEqual(
+    parseModelList("llama-3.1-8b-instant", "openai/gpt-oss-120b, openai/gpt-oss-20b", ["openai/gpt-oss-120b"]),
+    ["llama-3.1-8b-instant", "openai/gpt-oss-120b", "openai/gpt-oss-20b"],
+  );
+  // Timeout budgeting caps per-provider timeout at 18,000 ms for Hobby 60s route
+  assert.equal(computeProviderTimeoutMs("15000"), 15000);
+  assert.equal(computeProviderTimeoutMs("45000"), 18000);
+
+  assert.equal(categorizeLlmError({ status: 404, message: "model_not_found" }).category, "model_not_found");
+  assert.equal(categorizeLlmError({ status: 401, message: "Unauthorized" }).category, "invalid_key");
+  assert.equal(categorizeLlmError({ status: 429, message: "Rate limit" }).category, "rate_limited");
+  assert.equal(categorizeLlmError(new Error("Groq round 0 timed out")).category, "timeout");
+
+  const tried: string[] = [];
+  const res = await generateAgentResponse(
+    { sessionId: "test-model-list", systemPrompt: "Test", history: [], userMessage: "Hi" },
+    {
+      geminiModels: ["gemini-bad"],
+      groqModels: ["retired-groq-model", "openai/gpt-oss-120b"],
+      geminiRunner: async () => {
+        throw Object.assign(new Error("GEMINI_API_KEY is not configured"), {});
+      },
+      groqRunner: async ({ modelName }) => {
+        tried.push(modelName);
+        if (modelName === "retired-groq-model") {
+          throw Object.assign(new Error("model_not_found"), { status: 404 });
+        }
+        return "Recovered via second Groq model!";
+      },
+    },
+  );
+
+  assert.deepEqual(tried, ["retired-groq-model", "openai/gpt-oss-120b"]);
+  assert.equal(res.providerUsed, "groq");
+  assert.equal(res.costMetrics?.model, "openai/gpt-oss-120b");
+  assert.equal(res.text, "Recovered via second Groq model!");
 });

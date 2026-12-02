@@ -1,5 +1,6 @@
 import { serverConfig } from "@/server/config";
 import { getKnowledgeBase } from "@/server/knowledgeBase";
+import { getLlmStatus } from "@/server/llm";
 import { isShopifyConfigured } from "@/server/shopify";
 import { getStorageAdapter } from "@/server/storage";
 
@@ -14,6 +15,7 @@ export async function GET() {
     ok: true,
     mode: "serverless-tmp",
     storage: storage.mode,
+    llm: getLlmStatus(),
     integrations: {
       geminiConfigured: Boolean(serverConfig.gemini.apiKey),
       groqConfigured: Boolean(serverConfig.groq.apiKey),
