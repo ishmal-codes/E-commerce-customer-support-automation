@@ -50,7 +50,7 @@ const config = {
   // ── LLM — Groq (fallback) ──────────────────────────────────────────────
   groq: {
     apiKey: process.env.GROQ_API_KEY || '',
-    model: process.env.GROQ_MODEL || 'llama3-8b-8192',
+    model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
   },
 
   // ── LLM behaviour ─────────────────────────────────────────────────────
