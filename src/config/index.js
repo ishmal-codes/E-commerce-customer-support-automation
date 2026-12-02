@@ -1,10 +1,20 @@
 'use strict';
 
+const fs = require('fs');
 const path = require('path');
 
-// Load .env only in non-production environments; Railway injects vars directly.
-if (process.env.NODE_ENV !== 'production') {
-  require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
+// Load .env only in non-production environments; Vercel/Railway inject vars directly.
+if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+  const envPath = path.join(process.cwd(), '.env');
+  if (fs.existsSync(envPath)) {
+    require('dotenv').config({ path: envPath });
+  }
+}
+
+function resolveDocsDir() {
+  const cwdDocs = path.join(process.cwd(), 'docs');
+  if (fs.existsSync(cwdDocs)) return cwdDocs;
+  return path.resolve(__dirname, '../../docs');
 }
 
 /**
@@ -88,7 +98,7 @@ const config = {
 
   // ── Paths ──────────────────────────────────────────────────────────────
   paths: {
-    docs: path.resolve(__dirname, '../../docs'),
+    docs: resolveDocsDir(),
   },
 };
 

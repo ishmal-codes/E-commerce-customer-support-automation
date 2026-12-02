@@ -125,7 +125,7 @@ async function sendEscalationNotification(escalationData) {
   }
 
   // Non-blocking: log errors but don't crash the chat response
-  Promise.allSettled(notifyPromises).then((results) => {
+  return Promise.allSettled(notifyPromises).then((results) => {
     results.forEach((r) => {
       if (r.status === 'rejected') {
         console.error('[Escalation] Notification failed:', r.reason?.message || r.reason);

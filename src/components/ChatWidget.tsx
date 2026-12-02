@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ChatResponse, OrderCard, TranscriptResponse } from "@/lib/types";
+import type { ChatHistoryTurn, ChatResponse, DemoChatState, OrderCard } from "@/lib/types";
 
 /* ------------------------------------------------------------------ */
 /* types + constants                                                    */
@@ -204,9 +204,15 @@ export default function ChatWidget() {
   const restoredRef = useRef(false);
   const openRef = useRef(false);
   const lastFailedRef = useRef<string | null>(null);
+  const messagesRef = useRef<WidgetMsg[]>([]);
+  const demoStateRef = useRef<DemoChatState>({});
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const keyRef = useRef(0);
+
+  useEffect(() => {
+    messagesRef.current = messages;
+  }, [messages]);
 
   const nextKey = () => `m_${++keyRef.current}_${Date.now()}`;
 
@@ -224,39 +230,12 @@ export default function ChatWidget() {
     });
   }, []);
 
-  const restore = useCallback(async () => {
-    try {
-      const res = await fetch(`/api/chat?sessionId=${encodeURIComponent(token)}`);
-      if (!res.ok) throw new Error("restore failed");
-      const data = (await res.json()) as TranscriptResponse;
-      setEscalated(data.escalated);
-      if (data.escalationRef) setEscalationRef(data.escalationRef);
-      if (data.messages.length > 0) {
-        const seenIds = new Set<number>();
-        const uniqueMessages: WidgetMsg[] = [];
-        for (const m of data.messages) {
-          if (m.id !== null && seenIds.has(m.id)) continue;
-          if (m.id !== null) seenIds.add(m.id);
-          uniqueMessages.push({
-            key: m.id != null ? `msg_${m.id}` : nextKey(),
-            id: m.id,
-            role: m.role,
-            content: m.content,
-            at: new Date(m.createdAt).getTime(),
-            orderCard: m.orderCard ?? null,
-          });
-        }
-        setMessages(uniqueMessages);
-        setQuickReplies(["Track my order", "Shipping times", "Returns & refunds"]);
-      } else {
-        append({ id: null, role: "assistant", content: GREETING, at: Date.now() });
-        setQuickReplies(GREETING_CHIPS);
-      }
-    } catch {
+  const restore = useCallback(() => {
+    if (messagesRef.current.length === 0) {
       append({ id: null, role: "assistant", content: GREETING, at: Date.now() });
       setQuickReplies(GREETING_CHIPS);
     }
-  }, [token, append]);
+  }, [append]);
 
   const openWidget = useCallback(() => {
     openRef.current = true;
@@ -304,77 +283,7 @@ export default function ChatWidget() {
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [messages, typing, open]);
 
-  /* poll for agent replies while the window is open */
-  const pull = useCallback(async () => {
-    try {
-      const res = await fetch(`/api/chat?sessionId=${encodeURIComponent(token)}`);
-      if (!res.ok) return;
-      const data = (await res.json()) as TranscriptResponse;
-      setEscalated(data.escalated);
-      if (data.escalationRef) setEscalationRef(data.escalationRef);
-      setMessages((prev) => {
-        const knownIds = new Set(prev.map((m) => m.id).filter((x): x is number => x !== null));
-        const additions: WidgetMsg[] = [];
-        for (const m of data.messages) {
-          if (m.role === "user") continue;
-          if (m.id !== null && knownIds.has(m.id)) continue;
-          const alreadyExists = prev.some(
-            (p) => (m.id !== null && p.id === m.id) || (p.role === m.role && p.content === m.content),
-          );
-          if (!alreadyExists) {
-            if (m.id !== null) knownIds.add(m.id);
-            additions.push({
-              key: m.id != null ? `msg_${m.id}` : nextKey(),
-              id: m.id,
-              role: m.role as WidgetRole,
-              content: m.content,
-              at: new Date(m.createdAt).getTime(),
-              orderCard: m.orderCard ?? null,
-            });
-          }
-        }
-        return additions.length === 0 ? prev : [...prev, ...additions];
-      });
-    } catch {
-      /* silent — polling must never disturb the customer */
-    }
-  }, [token]);
-
-  /* smart poll for agent replies — pauses when tab hidden, slows to 10 s when idle */
-  const [isVisible, setIsVisible] = useState(true);
-  const lastActivityRef = useRef(Date.now());
-  const [isIdle, setIsIdle] = useState(false);
-
-  useEffect(() => {
-    const onVis = () => setIsVisible(!document.hidden);
-    document.addEventListener("visibilitychange", onVis);
-    const bump = () => { lastActivityRef.current = Date.now(); setIsIdle(false); };
-    window.addEventListener("mousemove", bump, { passive: true });
-    window.addEventListener("keydown", bump, { passive: true });
-    window.addEventListener("touchstart", bump, { passive: true });
-    return () => {
-      document.removeEventListener("visibilitychange", onVis);
-      window.removeEventListener("mousemove", bump);
-      window.removeEventListener("keydown", bump);
-      window.removeEventListener("touchstart", bump);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!isVisible) return;
-    const id = window.setInterval(() => {
-      if (Date.now() - lastActivityRef.current > 30_000) setIsIdle(true);
-    }, 5_000);
-    return () => window.clearInterval(id);
-  }, [isVisible]);
-
-  const pollMs = isIdle ? 10_000 : 4_000;
-  useEffect(() => {
-    if (!open || !isVisible) return;
-    void pull();
-    const t = window.setInterval(() => void pull(), pollMs);
-    return () => window.clearInterval(t);
-  }, [open, isVisible, pollMs, pull]);
+  /* Demo mode: no background DB polling needed since history lives in frontend state */
 
   /* the actual request; separated so Retry can re-run without duplicating */
   const request = useCallback(
@@ -384,16 +293,38 @@ export default function ChatWidget() {
       setIsSubmitting(true);
       setErrorText(null);
       setQuickReplies([]);
+
+      // Build prior conversation history for the stateless API (must start with a user turn)
+      const rawHistory: ChatHistoryTurn[] = messagesRef.current
+        .filter((m) => m.role !== "system" && m.content !== GREETING)
+        .map((m) => ({
+          role: m.role === "user" ? "user" : "model",
+          content: m.content,
+        }));
+      if (!appendUser && rawHistory.length > 0 && rawHistory[rawHistory.length - 1]?.role === "user") {
+        rawHistory.pop();
+      }
+      const firstUserIdx = rawHistory.findIndex((m) => m.role === "user");
+      const history = firstUserIdx >= 0 ? rawHistory.slice(firstUserIdx).slice(-20) : [];
+
       if (appendUser) append({ id: null, role: "user", content: text, at: Date.now() });
       setTyping(true);
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: text, sessionId: token }),
+          body: JSON.stringify({
+            message: text,
+            sessionId: token,
+            history,
+            demoState: demoStateRef.current,
+          }),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = (await res.json()) as ChatResponse;
+        if (data.demoState) {
+          demoStateRef.current = data.demoState;
+        }
         append({
           id: null,
           role: "assistant",
@@ -458,6 +389,7 @@ export default function ChatWidget() {
     }
     const fresh = `s_${crypto.randomUUID()}`;
     window.localStorage.setItem(TOKEN_KEY, fresh);
+    demoStateRef.current = {};
     setToken(fresh);
     setMessages([]);
     setEscalated(false);

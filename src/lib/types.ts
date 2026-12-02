@@ -2,7 +2,31 @@
 
 export type Role = "user" | "assistant" | "agent";
 
-export type { OrderCard } from "@/db/schema";
+/** Structured data the widget can render as an order card. */
+export type OrderCard = {
+  orderNumber: string;
+  status: "processing" | "in_transit" | "delivered";
+  statusLabel: string;
+  carrier?: string;
+  tracking?: string;
+  eta?: string;
+  placedAt?: string;
+  items: { name: string; qty: number }[];
+  total: string;
+};
+
+export type ChatHistoryTurn = {
+  role: "user" | "model";
+  content: string;
+};
+
+/** Frontend-managed state passed back and forth for stateless demo turns. */
+export type DemoChatState = {
+  refusalCount?: number;
+  awaitingHandoffConfirm?: boolean;
+  escalated?: boolean;
+  escalationRef?: string | null;
+};
 
 /** Response shape for POST /api/chat.
  *  Base contract: { response, escalated }
@@ -14,7 +38,8 @@ export type ChatResponse = {
   handoffJustHappened?: boolean;
   escalationRef?: string | null;
   quickReplies?: string[];
-  orderCard?: import("@/db/schema").OrderCard | null;
+  orderCard?: OrderCard | null;
+  demoState?: DemoChatState;
 };
 
 export type TranscriptMessage = {
@@ -22,7 +47,7 @@ export type TranscriptMessage = {
   role: Role;
   content: string;
   createdAt: string;
-  orderCard?: import("@/db/schema").OrderCard | null;
+  orderCard?: OrderCard | null;
 };
 
 export type TranscriptResponse = {
@@ -51,4 +76,6 @@ export type DeskResponse = {
     openEscalations: number;
     resolved: number;
   };
+  demoMode?: boolean;
+  notice?: string;
 };

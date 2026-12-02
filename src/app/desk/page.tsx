@@ -260,6 +260,14 @@ export default function DeskPage() {
         </div>
       </header>
 
+      {/* demo mode banner when database persistence is disabled */}
+      {data?.demoMode && (
+        <div className="border-b border-honey-400/30 bg-honey-400/10 px-5 py-2.5 text-center text-xs text-honey-200">
+          {data.notice ??
+            "Demo mode active: persistent database storage is disabled. Conversations run statelessly in the storefront chat widget."}
+        </div>
+      )}
+
       {/* KPI row */}
       <div className="border-b border-pine-800 px-5 py-3">
         <div className="mx-auto grid max-w-7xl grid-cols-3 gap-3">
