@@ -1,7 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ChatHistoryTurn, ChatResponse, DemoChatState, OrderCard } from "@/lib/types";
+import type {
+  ChatHistoryTurn,
+  ChatResponse,
+  DemoChatState,
+  OrderCard,
+  TranscriptResponse,
+} from "@/lib/types";
 
 /* ------------------------------------------------------------------ */
 /* types + constants                                                    */
@@ -201,14 +207,29 @@ export default function ChatWidget() {
   const [unread, setUnread] = useState(0);
 
   const sendingRef = useRef(false);
+  const pollingRef = useRef(false);
+  const mountedRef = useRef(true);
   const restoredRef = useRef(false);
   const openRef = useRef(false);
   const lastFailedRef = useRef<string | null>(null);
   const messagesRef = useRef<WidgetMsg[]>([]);
   const demoStateRef = useRef<DemoChatState>({});
+  const seenIdsRef = useRef<Set<number>>(new Set());
+  const seenFallbackKeysRef = useRef<Set<string>>(new Set());
+  const pollAbortRef = useRef<AbortController | null>(null);
+  const failureCountRef = useRef(0);
+  const lastActivityRef = useRef(0);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const keyRef = useRef(0);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      pollAbortRef.current?.abort();
+    };
+  }, []);
 
   useEffect(() => {
     messagesRef.current = messages;
@@ -283,7 +304,177 @@ export default function ChatWidget() {
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [messages, typing, open]);
 
-  /* Demo mode: no background DB polling needed since history lives in frontend state */
+  const [isVisible, setIsVisible] = useState(true);
+  const [isIdle, setIsIdle] = useState(false);
+
+  /* poll for agent replies & escalation resolution while session is active */
+  const pull = useCallback(async () => {
+    if (!token || pollingRef.current || sendingRef.current) return;
+    if (typeof document !== "undefined" && document.hidden) return;
+
+    pollingRef.current = true;
+    pollAbortRef.current?.abort();
+    const controller = new AbortController();
+    pollAbortRef.current = controller;
+
+    try {
+      const res = await fetch(`/api/chat?sessionId=${encodeURIComponent(token)}`, {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        failureCountRef.current += 1;
+        return;
+      }
+      const data = (await res.json()) as TranscriptResponse;
+      if (!mountedRef.current || controller.signal.aborted) return;
+
+      failureCountRef.current = 0;
+
+      // Sync escalation / resolved state from backend
+      setEscalated((prev) => {
+        if (prev !== data.escalated) {
+          demoStateRef.current = {
+            ...demoStateRef.current,
+            escalated: data.escalated,
+          };
+        }
+        return data.escalated;
+      });
+      if (data.escalationRef !== undefined) {
+        setEscalationRef(data.escalationRef);
+        demoStateRef.current = {
+          ...demoStateRef.current,
+          escalationRef: data.escalationRef,
+        };
+      }
+
+      const incoming = data.messages ?? [];
+      const additions: WidgetMsg[] = [];
+      const existing = messagesRef.current;
+
+      for (const m of incoming) {
+        if (m.role !== "agent") continue;
+        if (m.id != null) {
+          if (seenIdsRef.current.has(m.id) || existing.some((p) => p.id === m.id)) {
+            seenIdsRef.current.add(m.id);
+            continue;
+          }
+          seenIdsRef.current.add(m.id);
+        } else {
+          const fbKey = `${m.role}|${m.createdAt}|${m.content}`;
+          if (
+            seenFallbackKeysRef.current.has(fbKey) ||
+            existing.some((p) => p.role === m.role && p.content === m.content)
+          ) {
+            seenFallbackKeysRef.current.add(fbKey);
+            continue;
+          }
+          seenFallbackKeysRef.current.add(fbKey);
+        }
+
+        additions.push({
+          key: m.id != null ? `msg_${m.id}` : nextKey(),
+          id: m.id,
+          role: m.role as WidgetRole,
+          content: m.content,
+          at: new Date(m.createdAt).getTime(),
+          orderCard: m.orderCard ?? null,
+        });
+      }
+
+      if (additions.length > 0 && mountedRef.current) {
+        setMessages((prev) => {
+          const knownIds = new Set(
+            prev.map((p) => p.id).filter((x): x is number => x !== null),
+          );
+          const filtered = additions.filter((a) => {
+            if (a.id !== null && knownIds.has(a.id)) return false;
+            return !prev.some((p) => p.role === a.role && p.content === a.content && p.at === a.at);
+          });
+          return filtered.length === 0 ? prev : [...prev, ...filtered];
+        });
+      }
+    } catch {
+      if (!controller.signal.aborted) {
+        failureCountRef.current += 1;
+      }
+      /* silent — background polling must never show an error banner */
+    } finally {
+      pollingRef.current = false;
+    }
+  }, [token]);
+
+  /* visibility & user-activity tracking (paused when tab hidden) */
+  useEffect(() => {
+    lastActivityRef.current = Date.now();
+    const onVis = () => {
+      const visible = !document.hidden;
+      setIsVisible(visible);
+      if (!visible) {
+        pollAbortRef.current?.abort();
+      }
+    };
+    const bump = () => {
+      lastActivityRef.current = Date.now();
+      setIsIdle(false);
+    };
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("mousemove", bump, { passive: true });
+    window.addEventListener("keydown", bump, { passive: true });
+    window.addEventListener("touchstart", bump, { passive: true });
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("mousemove", bump);
+      window.removeEventListener("keydown", bump);
+      window.removeEventListener("touchstart", bump);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible) return;
+    const id = window.setInterval(() => {
+      if (Date.now() - lastActivityRef.current > 30_000) {
+        setIsIdle(true);
+      }
+    }, 5_000);
+    return () => window.clearInterval(id);
+  }, [isVisible]);
+
+  /* polling scheduler: 3s active/escalated, 10s idle, exponential backoff up to 30s on errors */
+  useEffect(() => {
+    if (!token || (!open && !escalated) || !isVisible) {
+      pollAbortRef.current?.abort();
+      return;
+    }
+
+    let cancelled = false;
+    let timerId: number | null = null;
+    const baseMs = escalated || !isIdle ? 3_000 : 10_000;
+
+    const scheduleNext = () => {
+      if (cancelled) return;
+      const delay = Math.min(30_000, baseMs * 2 ** failureCountRef.current);
+      timerId = window.setTimeout(async () => {
+        if (cancelled) return;
+        await pull();
+        scheduleNext();
+      }, delay);
+    };
+
+    // Immediate pull on open / visibility restore, then schedule recurring polls
+    timerId = window.setTimeout(async () => {
+      if (cancelled) return;
+      await pull();
+      scheduleNext();
+    }, 0);
+
+    return () => {
+      cancelled = true;
+      if (timerId !== null) window.clearTimeout(timerId);
+      pollAbortRef.current?.abort();
+    };
+  }, [token, open, escalated, isVisible, isIdle, pull]);
 
   /* the actual request; separated so Retry can re-run without duplicating */
   const request = useCallback(
@@ -389,6 +580,10 @@ export default function ChatWidget() {
     }
     const fresh = `s_${crypto.randomUUID()}`;
     window.localStorage.setItem(TOKEN_KEY, fresh);
+    pollAbortRef.current?.abort();
+    seenIdsRef.current.clear();
+    seenFallbackKeysRef.current.clear();
+    failureCountRef.current = 0;
     demoStateRef.current = {};
     setToken(fresh);
     setMessages([]);
