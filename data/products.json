@@ -1,0 +1,937 @@
+[
+  {
+    "title": "iPhone 15",
+    "handle": "iphone-15",
+    "description": "A vibrant 6.1-inch iPhone with the A16 Bionic chip, Dynamic Island, and a versatile dual-camera system.",
+    "vendor": "Apple",
+    "type": "Smartphone",
+    "tags": "Apple, iPhone, Smartphone, 5G, iPhone 15",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "IPH15-BLACK-128G",
+        "barcode": "8901000000000",
+        "color": "Black",
+        "storage": "128GB",
+        "price": 699,
+        "compareAtPrice": 754.92,
+        "inventory": 15,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15-BLACK-256G",
+        "barcode": "8901000000001",
+        "color": "Black",
+        "storage": "256GB",
+        "price": 699,
+        "compareAtPrice": 754.92,
+        "inventory": 9,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15-BLACK-512G",
+        "barcode": "8901000000002",
+        "color": "Black",
+        "storage": "512GB",
+        "price": 699,
+        "compareAtPrice": 754.92,
+        "inventory": 25,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15-BLUE-128G",
+        "barcode": "8901000000003",
+        "color": "Blue",
+        "storage": "128GB",
+        "price": 699,
+        "compareAtPrice": 754.92,
+        "inventory": 23,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15-BLUE-256G",
+        "barcode": "8901000000004",
+        "color": "Blue",
+        "storage": "256GB",
+        "price": 699,
+        "compareAtPrice": 754.92,
+        "inventory": 22,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15-BLUE-512G",
+        "barcode": "8901000000005",
+        "color": "Blue",
+        "storage": "512GB",
+        "price": 699,
+        "compareAtPrice": 754.92,
+        "inventory": 16,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15-GREEN-128G",
+        "barcode": "8901000000006",
+        "color": "Green",
+        "storage": "128GB",
+        "price": 699,
+        "compareAtPrice": 754.92,
+        "inventory": 14,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15-GREEN-256G",
+        "barcode": "8901000000007",
+        "color": "Green",
+        "storage": "256GB",
+        "price": 699,
+        "compareAtPrice": 754.92,
+        "inventory": 42,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15-GREEN-512G",
+        "barcode": "8901000000008",
+        "color": "Green",
+        "storage": "512GB",
+        "price": 699,
+        "compareAtPrice": 754.92,
+        "inventory": 13,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  },
+  {
+    "title": "iPhone 15 Pro",
+    "handle": "iphone-15-pro",
+    "description": "Built with a titanium design and powered by the A17 Pro chip, iPhone 15 Pro delivers flagship performance in a compact form.",
+    "vendor": "Apple",
+    "type": "Smartphone",
+    "tags": "Apple, iPhone, Pro, Smartphone, 5G",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "IPH15PRO-BLACKTITANIUM-128G",
+        "barcode": "8901000000100",
+        "color": "Black Titanium",
+        "storage": "128GB",
+        "price": 899,
+        "compareAtPrice": 970.92,
+        "inventory": 35,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PRO-BLACKTITANIUM-256G",
+        "barcode": "8901000000101",
+        "color": "Black Titanium",
+        "storage": "256GB",
+        "price": 899,
+        "compareAtPrice": 970.92,
+        "inventory": 10,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PRO-BLACKTITANIUM-512G",
+        "barcode": "8901000000102",
+        "color": "Black Titanium",
+        "storage": "512GB",
+        "price": 899,
+        "compareAtPrice": 970.92,
+        "inventory": 9,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PRO-BLUETITANIUM-128G",
+        "barcode": "8901000000103",
+        "color": "Blue Titanium",
+        "storage": "128GB",
+        "price": 899,
+        "compareAtPrice": 970.92,
+        "inventory": 13,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PRO-BLUETITANIUM-256G",
+        "barcode": "8901000000104",
+        "color": "Blue Titanium",
+        "storage": "256GB",
+        "price": 899,
+        "compareAtPrice": 970.92,
+        "inventory": 21,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PRO-BLUETITANIUM-512G",
+        "barcode": "8901000000105",
+        "color": "Blue Titanium",
+        "storage": "512GB",
+        "price": 899,
+        "compareAtPrice": 970.92,
+        "inventory": 22,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PRO-NATURALTITANIUM-128G",
+        "barcode": "8901000000106",
+        "color": "Natural Titanium",
+        "storage": "128GB",
+        "price": 899,
+        "compareAtPrice": 970.92,
+        "inventory": 40,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PRO-NATURALTITANIUM-256G",
+        "barcode": "8901000000107",
+        "color": "Natural Titanium",
+        "storage": "256GB",
+        "price": 899,
+        "compareAtPrice": 970.92,
+        "inventory": 9,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PRO-NATURALTITANIUM-512G",
+        "barcode": "8901000000108",
+        "color": "Natural Titanium",
+        "storage": "512GB",
+        "price": 899,
+        "compareAtPrice": 970.92,
+        "inventory": 20,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  },
+  {
+    "title": "iPhone 15 Pro Max",
+    "handle": "iphone-15-pro-max",
+    "description": "The ultimate iPhone 15 experience with a 6.7-inch display, A17 Pro chip, and advanced 5x Telephoto camera.",
+    "vendor": "Apple",
+    "type": "Smartphone",
+    "tags": "Apple, iPhone, Pro Max, Smartphone, 5G",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "IPH15PROMAX-BLACKTITANIUM-256G",
+        "barcode": "8901000000200",
+        "color": "Black Titanium",
+        "storage": "256GB",
+        "price": 999,
+        "compareAtPrice": 1078.92,
+        "inventory": 42,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PROMAX-BLACKTITANIUM-512G",
+        "barcode": "8901000000201",
+        "color": "Black Titanium",
+        "storage": "512GB",
+        "price": 999,
+        "compareAtPrice": 1078.92,
+        "inventory": 34,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PROMAX-BLACKTITANIUM-1TB",
+        "barcode": "8901000000202",
+        "color": "Black Titanium",
+        "storage": "1TB",
+        "price": 999,
+        "compareAtPrice": 1078.92,
+        "inventory": 22,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PROMAX-NATURALTITANIUM-256G",
+        "barcode": "8901000000203",
+        "color": "Natural Titanium",
+        "storage": "256GB",
+        "price": 999,
+        "compareAtPrice": 1078.92,
+        "inventory": 36,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PROMAX-NATURALTITANIUM-512G",
+        "barcode": "8901000000204",
+        "color": "Natural Titanium",
+        "storage": "512GB",
+        "price": 999,
+        "compareAtPrice": 1078.92,
+        "inventory": 25,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PROMAX-NATURALTITANIUM-1TB",
+        "barcode": "8901000000205",
+        "color": "Natural Titanium",
+        "storage": "1TB",
+        "price": 999,
+        "compareAtPrice": 1078.92,
+        "inventory": 8,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PROMAX-WHITETITANIUM-256G",
+        "barcode": "8901000000206",
+        "color": "White Titanium",
+        "storage": "256GB",
+        "price": 999,
+        "compareAtPrice": 1078.92,
+        "inventory": 18,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PROMAX-WHITETITANIUM-512G",
+        "barcode": "8901000000207",
+        "color": "White Titanium",
+        "storage": "512GB",
+        "price": 999,
+        "compareAtPrice": 1078.92,
+        "inventory": 35,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PROMAX-WHITETITANIUM-1TB",
+        "barcode": "8901000000208",
+        "color": "White Titanium",
+        "storage": "1TB",
+        "price": 999,
+        "compareAtPrice": 1078.92,
+        "inventory": 29,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  },
+  {
+    "title": "iPhone 14",
+    "handle": "iphone-14",
+    "description": "A dependable 6.1-inch iPhone featuring the A15 Bionic chip, OLED display, and dual-camera system.",
+    "vendor": "Apple",
+    "type": "Smartphone",
+    "tags": "Apple, iPhone, Smartphone, 5G, iPhone 14",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "IPH14-MIDNIGHT-128G",
+        "barcode": "8901000000300",
+        "color": "Midnight",
+        "storage": "128GB",
+        "price": 499,
+        "compareAtPrice": 538.92,
+        "inventory": 25,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14-MIDNIGHT-256G",
+        "barcode": "8901000000301",
+        "color": "Midnight",
+        "storage": "256GB",
+        "price": 499,
+        "compareAtPrice": 538.92,
+        "inventory": 17,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14-MIDNIGHT-512G",
+        "barcode": "8901000000302",
+        "color": "Midnight",
+        "storage": "512GB",
+        "price": 499,
+        "compareAtPrice": 538.92,
+        "inventory": 21,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14-BLUE-128G",
+        "barcode": "8901000000303",
+        "color": "Blue",
+        "storage": "128GB",
+        "price": 499,
+        "compareAtPrice": 538.92,
+        "inventory": 29,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14-BLUE-256G",
+        "barcode": "8901000000304",
+        "color": "Blue",
+        "storage": "256GB",
+        "price": 499,
+        "compareAtPrice": 538.92,
+        "inventory": 14,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14-BLUE-512G",
+        "barcode": "8901000000305",
+        "color": "Blue",
+        "storage": "512GB",
+        "price": 499,
+        "compareAtPrice": 538.92,
+        "inventory": 13,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14-PURPLE-128G",
+        "barcode": "8901000000306",
+        "color": "Purple",
+        "storage": "128GB",
+        "price": 499,
+        "compareAtPrice": 538.92,
+        "inventory": 32,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14-PURPLE-256G",
+        "barcode": "8901000000307",
+        "color": "Purple",
+        "storage": "256GB",
+        "price": 499,
+        "compareAtPrice": 538.92,
+        "inventory": 14,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14-PURPLE-512G",
+        "barcode": "8901000000308",
+        "color": "Purple",
+        "storage": "512GB",
+        "price": 499,
+        "compareAtPrice": 538.92,
+        "inventory": 30,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  },
+  {
+    "title": "iPhone 14 Plus",
+    "handle": "iphone-14-plus",
+    "description": "Enjoy a larger 6.7-inch Super Retina XDR display with all-day battery life and the powerful A15 Bionic chip.",
+    "vendor": "Apple",
+    "type": "Smartphone",
+    "tags": "Apple, iPhone, Plus, Smartphone, 5G",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "IPH14PLUS-MIDNIGHT-128G",
+        "barcode": "8901000000400",
+        "color": "Midnight",
+        "storage": "128GB",
+        "price": 599,
+        "compareAtPrice": 646.92,
+        "inventory": 30,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14PLUS-MIDNIGHT-256G",
+        "barcode": "8901000000401",
+        "color": "Midnight",
+        "storage": "256GB",
+        "price": 599,
+        "compareAtPrice": 646.92,
+        "inventory": 24,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14PLUS-MIDNIGHT-512G",
+        "barcode": "8901000000402",
+        "color": "Midnight",
+        "storage": "512GB",
+        "price": 599,
+        "compareAtPrice": 646.92,
+        "inventory": 10,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14PLUS-BLUE-128G",
+        "barcode": "8901000000403",
+        "color": "Blue",
+        "storage": "128GB",
+        "price": 599,
+        "compareAtPrice": 646.92,
+        "inventory": 37,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14PLUS-BLUE-256G",
+        "barcode": "8901000000404",
+        "color": "Blue",
+        "storage": "256GB",
+        "price": 599,
+        "compareAtPrice": 646.92,
+        "inventory": 42,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14PLUS-BLUE-512G",
+        "barcode": "8901000000405",
+        "color": "Blue",
+        "storage": "512GB",
+        "price": 599,
+        "compareAtPrice": 646.92,
+        "inventory": 15,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14PLUS-STARLIGHT-128G",
+        "barcode": "8901000000406",
+        "color": "Starlight",
+        "storage": "128GB",
+        "price": 599,
+        "compareAtPrice": 646.92,
+        "inventory": 32,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14PLUS-STARLIGHT-256G",
+        "barcode": "8901000000407",
+        "color": "Starlight",
+        "storage": "256GB",
+        "price": 599,
+        "compareAtPrice": 646.92,
+        "inventory": 13,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH14PLUS-STARLIGHT-512G",
+        "barcode": "8901000000408",
+        "color": "Starlight",
+        "storage": "512GB",
+        "price": 599,
+        "compareAtPrice": 646.92,
+        "inventory": 26,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  },
+  {
+    "title": "iPhone SE (3rd Gen)",
+    "handle": "iphone-se-3rd-gen",
+    "description": "A compact iPhone with the familiar Home button, A15 Bionic performance, 5G connectivity, and a single 12MP camera.",
+    "vendor": "Apple",
+    "type": "Smartphone",
+    "tags": "Apple, iPhone, SE, Smartphone, 5G",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "IPHSE3-MIDNIGHT-64G",
+        "barcode": "8901000000500",
+        "color": "Midnight",
+        "storage": "64GB",
+        "price": 349,
+        "compareAtPrice": 376.92,
+        "inventory": 31,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPHSE3-MIDNIGHT-128G",
+        "barcode": "8901000000501",
+        "color": "Midnight",
+        "storage": "128GB",
+        "price": 349,
+        "compareAtPrice": 376.92,
+        "inventory": 20,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPHSE3-MIDNIGHT-256G",
+        "barcode": "8901000000502",
+        "color": "Midnight",
+        "storage": "256GB",
+        "price": 349,
+        "compareAtPrice": 376.92,
+        "inventory": 12,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPHSE3-STARLIGHT-64G",
+        "barcode": "8901000000503",
+        "color": "Starlight",
+        "storage": "64GB",
+        "price": 349,
+        "compareAtPrice": 376.92,
+        "inventory": 10,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPHSE3-STARLIGHT-128G",
+        "barcode": "8901000000504",
+        "color": "Starlight",
+        "storage": "128GB",
+        "price": 349,
+        "compareAtPrice": 376.92,
+        "inventory": 22,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPHSE3-STARLIGHT-256G",
+        "barcode": "8901000000505",
+        "color": "Starlight",
+        "storage": "256GB",
+        "price": 349,
+        "compareAtPrice": 376.92,
+        "inventory": 26,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPHSE3-PRODUCTRED-64G",
+        "barcode": "8901000000506",
+        "color": "Product Red",
+        "storage": "64GB",
+        "price": 349,
+        "compareAtPrice": 376.92,
+        "inventory": 13,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPHSE3-PRODUCTRED-128G",
+        "barcode": "8901000000507",
+        "color": "Product Red",
+        "storage": "128GB",
+        "price": 349,
+        "compareAtPrice": 376.92,
+        "inventory": 22,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPHSE3-PRODUCTRED-256G",
+        "barcode": "8901000000508",
+        "color": "Product Red",
+        "storage": "256GB",
+        "price": 349,
+        "compareAtPrice": 376.92,
+        "inventory": 14,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  },
+  {
+    "title": "iPhone 15 Plus",
+    "handle": "iphone-15-plus",
+    "description": "A spacious 6.7-inch display meets A16 Bionic performance, Dynamic Island, and a powerful dual-camera system.",
+    "vendor": "Apple",
+    "type": "Smartphone",
+    "tags": "Apple, iPhone, Plus, Smartphone, 5G",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "IPH15PLUS-BLACK-128G",
+        "barcode": "8901000000600",
+        "color": "Black",
+        "storage": "128GB",
+        "price": 799,
+        "compareAtPrice": 862.92,
+        "inventory": 32,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PLUS-BLACK-256G",
+        "barcode": "8901000000601",
+        "color": "Black",
+        "storage": "256GB",
+        "price": 799,
+        "compareAtPrice": 862.92,
+        "inventory": 25,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PLUS-BLACK-512G",
+        "barcode": "8901000000602",
+        "color": "Black",
+        "storage": "512GB",
+        "price": 799,
+        "compareAtPrice": 862.92,
+        "inventory": 37,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PLUS-BLUE-128G",
+        "barcode": "8901000000603",
+        "color": "Blue",
+        "storage": "128GB",
+        "price": 799,
+        "compareAtPrice": 862.92,
+        "inventory": 31,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PLUS-BLUE-256G",
+        "barcode": "8901000000604",
+        "color": "Blue",
+        "storage": "256GB",
+        "price": 799,
+        "compareAtPrice": 862.92,
+        "inventory": 18,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PLUS-BLUE-512G",
+        "barcode": "8901000000605",
+        "color": "Blue",
+        "storage": "512GB",
+        "price": 799,
+        "compareAtPrice": 862.92,
+        "inventory": 31,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PLUS-PINK-128G",
+        "barcode": "8901000000606",
+        "color": "Pink",
+        "storage": "128GB",
+        "price": 799,
+        "compareAtPrice": 862.92,
+        "inventory": 30,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PLUS-PINK-256G",
+        "barcode": "8901000000607",
+        "color": "Pink",
+        "storage": "256GB",
+        "price": 799,
+        "compareAtPrice": 862.92,
+        "inventory": 21,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PLUS-PINK-512G",
+        "barcode": "8901000000608",
+        "color": "Pink",
+        "storage": "512GB",
+        "price": 799,
+        "compareAtPrice": 862.92,
+        "inventory": 25,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  },
+  {
+    "title": "iPhone 15 Pro 256GB",
+    "handle": "iphone-15-pro-256gb",
+    "description": "A premium titanium iPhone designed for demanding users, with A17 Pro performance and a professional-grade camera system.",
+    "vendor": "Apple",
+    "type": "Smartphone",
+    "tags": "Apple, iPhone, Pro, Smartphone, 256GB",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "IPH15PRO256-BLACKTITANIUM-256G",
+        "barcode": "8901000000700",
+        "color": "Black Titanium",
+        "storage": "256GB",
+        "price": 949,
+        "compareAtPrice": 1024.92,
+        "inventory": 12,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PRO256-BLUETITANIUM-256G",
+        "barcode": "8901000000701",
+        "color": "Blue Titanium",
+        "storage": "256GB",
+        "price": 949,
+        "compareAtPrice": 1024.92,
+        "inventory": 18,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PRO256-WHITETITANIUM-256G",
+        "barcode": "8901000000702",
+        "color": "White Titanium",
+        "storage": "256GB",
+        "price": 949,
+        "compareAtPrice": 1024.92,
+        "inventory": 42,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  },
+  {
+    "title": "iPhone 15 Pro Max 512GB",
+    "handle": "iphone-15-pro-max-512gb",
+    "description": "Go further with the large Pro Max display, A17 Pro chip, advanced cameras, and generous 512GB storage.",
+    "vendor": "Apple",
+    "type": "Smartphone",
+    "tags": "Apple, iPhone, Pro Max, Smartphone, 512GB",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "IPH15PM512-BLACKTITANIUM-512G",
+        "barcode": "8901000000800",
+        "color": "Black Titanium",
+        "storage": "512GB",
+        "price": 1149,
+        "compareAtPrice": 1240.92,
+        "inventory": 23,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PM512-BLUETITANIUM-512G",
+        "barcode": "8901000000801",
+        "color": "Blue Titanium",
+        "storage": "512GB",
+        "price": 1149,
+        "compareAtPrice": 1240.92,
+        "inventory": 18,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "IPH15PM512-NATURALTITANIUM-512G",
+        "barcode": "8901000000802",
+        "color": "Natural Titanium",
+        "storage": "512GB",
+        "price": 1149,
+        "compareAtPrice": 1240.92,
+        "inventory": 37,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  },
+  {
+    "title": "Silicone Case with MagSafe",
+    "handle": "silicone-case-with-magsafe",
+    "description": "A soft-touch silicone case with built-in MagSafe magnets provides reliable protection while keeping wireless charging effortless.",
+    "vendor": "Apple",
+    "type": "Phone Case",
+    "tags": "Apple, iPhone, Case, MagSafe, Accessory",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "CASEMS-BLACK",
+        "barcode": "8901000000900",
+        "color": "Black",
+        "storage": "",
+        "price": 49,
+        "compareAtPrice": 52.92,
+        "inventory": 32,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "CASEMS-STORMBLUE",
+        "barcode": "8901000000901",
+        "color": "Storm Blue",
+        "storage": "",
+        "price": 49,
+        "compareAtPrice": 52.92,
+        "inventory": 25,
+        "continueSellingWhenOutOfStock": false
+      },
+      {
+        "sku": "CASEMS-WINTERBLUE",
+        "barcode": "8901000000902",
+        "color": "Winter Blue",
+        "storage": "",
+        "price": 49,
+        "compareAtPrice": 52.92,
+        "inventory": 22,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  },
+  {
+    "title": "Clear Case with MagSafe",
+    "handle": "clear-case-with-magsafe",
+    "description": "Show off your iPhone's original finish while adding everyday protection and seamless MagSafe compatibility.",
+    "vendor": "Apple",
+    "type": "Phone Case",
+    "tags": "Apple, iPhone, Case, MagSafe, Clear, Accessory",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "CASECLR-CLEAR",
+        "barcode": "8901000001000",
+        "color": "Clear",
+        "storage": "",
+        "price": 49,
+        "compareAtPrice": 52.92,
+        "inventory": 28,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  },
+  {
+    "title": "20W USB-C Power Adapter",
+    "handle": "20w-usb-c-power-adapter",
+    "description": "A compact 20W USB-C power adapter provides fast, efficient charging for iPhone and other compatible Apple devices.",
+    "vendor": "Apple",
+    "type": "Charger",
+    "tags": "Apple, Charger, USB-C, 20W, Accessory",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "20WUSBCA-WHITE",
+        "barcode": "8901000001100",
+        "color": "White",
+        "storage": "",
+        "price": 19,
+        "compareAtPrice": 20.52,
+        "inventory": 11,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  },
+  {
+    "title": "USB-C to Lightning Cable",
+    "handle": "usb-c-to-lightning-cable",
+    "description": "A durable Apple cable for charging and syncing Lightning-equipped iPhones and accessories with USB-C power adapters.",
+    "vendor": "Apple",
+    "type": "Charging Cable",
+    "tags": "Apple, Cable, USB-C, Lightning, Accessory",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "USBC2L-WHITE",
+        "barcode": "8901000001200",
+        "color": "White",
+        "storage": "",
+        "price": 19,
+        "compareAtPrice": 20.52,
+        "inventory": 22,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  },
+  {
+    "title": "AirPods (3rd Generation)",
+    "handle": "airpods-3rd-generation",
+    "description": "Enjoy spatial audio, sweat and water resistance, and effortless pairing in a compact wireless earbud design.",
+    "vendor": "Apple",
+    "type": "Wireless Earbuds",
+    "tags": "Apple, AirPods, Earbuds, Wireless, Accessory",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "AIRPODS3-WHITE",
+        "barcode": "8901000001300",
+        "color": "White",
+        "storage": "",
+        "price": 169,
+        "compareAtPrice": 182.52,
+        "inventory": 10,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  },
+  {
+    "title": "AirPods Pro (2nd Generation)",
+    "handle": "airpods-pro-2nd-generation",
+    "description": "Active Noise Cancellation, Adaptive Transparency, and a customizable fit make AirPods Pro ideal for immersive everyday listening.",
+    "vendor": "Apple",
+    "type": "Wireless Earbuds",
+    "tags": "Apple, AirPods Pro, Earbuds, ANC, Wireless, Accessory",
+    "status": "Active",
+    "variants": [
+      {
+        "sku": "AIRPODSP2-WHITE",
+        "barcode": "8901000001400",
+        "color": "White",
+        "storage": "",
+        "price": 249,
+        "compareAtPrice": 268.92,
+        "inventory": 28,
+        "continueSellingWhenOutOfStock": false
+      }
+    ]
+  }
+]

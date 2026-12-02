@@ -1,18 +1,38 @@
+import { z } from "zod";
 import { guardDeskRequest } from "@/lib/desk-auth";
+import { getStorageAdapter } from "@/server/storage";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/** POST /api/desk/resolve — disabled in stateless demo mode (no database). */
+const ResolveSchema = z.object({
+  sessionId: z.number().int().positive("sessionId is required."),
+});
+
+/** POST /api/desk/resolve — mark an escalation as handled; the bot resumes. */
 export async function POST(req: Request) {
   const denied = guardDeskRequest(req);
   if (denied) return denied;
 
-  return Response.json(
-    {
-      ok: false,
-      demoMode: true,
-      error: "Escalation resolution is disabled in stateless demo mode (no database configured).",
-    },
-    { status: 503 },
-  );
+  let rawBody: unknown;
+  try {
+    rawBody = await req.json();
+  } catch {
+    return Response.json({ error: "Invalid JSON body." }, { status: 400 });
+  }
+
+  const parsed = ResolveSchema.safeParse(rawBody);
+  if (!parsed.success) {
+    const firstMsg = parsed.error.issues[0]?.message || "Invalid request.";
+    return Response.json({ error: firstMsg }, { status: 400 });
+  }
+
+  const storage = getStorageAdapter();
+  const session = await storage.getSessionById(parsed.data.sessionId);
+  if (!session) {
+    return Response.json({ error: "Session not found." }, { status: 404 });
+  }
+
+  await storage.updateSession(session.token, { escalationStatus: "resolved" });
+  return Response.json({ ok: true });
 }

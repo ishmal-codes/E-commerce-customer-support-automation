@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
     ],
   },
   outputFileTracingIncludes: {
-    "/api/**": ["./docs/**/*"],
+    "/api/**": ["./data/**/*", "./docs/**/*"],
   },
 };
 

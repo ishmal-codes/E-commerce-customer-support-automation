@@ -1,12 +1,28 @@
-/** Simple shared-secret gate for the /desk agent console.
- *  The secret lives in DESK_SECRET (env) and is sent via x-desk-secret header. */
+import crypto from "node:crypto";
+import { serverConfig } from "@/server/config";
 
-const DESK_SECRET = process.env.DESK_SECRET || "trevolk2026";
+function constantTimeEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, "utf8");
+  const bufB = Buffer.from(b, "utf8");
+  if (bufA.length !== bufB.length) {
+    // Compare against itself to keep timing uniform before returning false
+    crypto.timingSafeEqual(bufA, bufA);
+    return false;
+  }
+  return crypto.timingSafeEqual(bufA, bufB);
+}
 
-/** Returns a 401 Response if the secret is missing/wrong, otherwise null (caller proceeds). */
+/**
+ * Fail-closed shared-secret gate for /api/desk* endpoints.
+ * If DESK_SECRET is not configured, all requests are rejected with 401.
+ */
 export function guardDeskRequest(req: Request): Response | null {
-  const provided = req.headers.get("x-desk-secret");
-  if (provided !== DESK_SECRET) {
+  const expected = serverConfig.desk.secret;
+  if (!expected) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  const provided = req.headers.get("x-desk-secret") || "";
+  if (!provided || !constantTimeEqual(provided, expected)) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
   return null;

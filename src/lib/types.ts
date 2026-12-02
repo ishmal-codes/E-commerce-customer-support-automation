@@ -20,7 +20,6 @@ export type ChatHistoryTurn = {
   content: string;
 };
 
-/** Frontend-managed state passed back and forth for stateless demo turns. */
 export type DemoChatState = {
   refusalCount?: number;
   awaitingHandoffConfirm?: boolean;
@@ -28,9 +27,17 @@ export type DemoChatState = {
   escalationRef?: string | null;
 };
 
-/** Response shape for POST /api/chat.
- *  Base contract: { response, escalated }
- *  Extensions are optional so old clients keep working. */
+export type CostMetrics = {
+  provider: string;
+  model: string;
+  inputTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+  estimatedCostUSD: number;
+  latencyMs: number;
+};
+
+/** Response shape for POST /api/chat. */
 export type ChatResponse = {
   response: string;
   escalated: boolean;
@@ -39,6 +46,8 @@ export type ChatResponse = {
   escalationRef?: string | null;
   quickReplies?: string[];
   orderCard?: OrderCard | null;
+  sourcesUsed?: string[];
+  costMetrics?: CostMetrics | null;
   demoState?: DemoChatState;
 };
 
