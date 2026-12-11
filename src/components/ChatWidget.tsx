@@ -205,6 +205,10 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [teaser, setTeaser] = useState(false);
   const [unread, setUnread] = useState(0);
+  const [mobileViewport, setMobileViewport] = useState<{
+    height: number;
+    offsetTop: number;
+  } | null>(null);
 
   const sendingRef = useRef(false);
   const pollingRef = useRef(false);
@@ -287,10 +291,12 @@ export default function ChatWidget() {
     return () => window.removeEventListener("trevolk:open", handler);
   }, [openWidget]);
 
-  /* escape to close, autofocus input */
+  /* escape to close, autofocus input on desktop only (avoids iOS keyboard jump on open) */
   useEffect(() => {
     if (!open) return;
-    inputRef.current?.focus();
+    if (!window.matchMedia("(max-width: 639px)").matches) {
+      inputRef.current?.focus();
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
@@ -298,11 +304,62 @@ export default function ChatWidget() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  /* keep scrolled to the latest message */
+  /* sync mobile full-screen sheet with Visual Viewport (iOS Safari keyboard & address bar)
+     and lock background page scroll while open on small screens */
+  useEffect(() => {
+    if (!open) return;
+
+    const mq = window.matchMedia("(max-width: 639px)");
+    const prevBodyOverflow = document.body.style.overflow;
+    let rafId = 0;
+
+    const syncViewport = () => {
+      cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        if (!mq.matches) {
+          document.body.style.overflow = prevBodyOverflow;
+          setMobileViewport(null);
+          return;
+        }
+        document.body.style.overflow = "hidden";
+        const vv = window.visualViewport;
+        if (vv) {
+          setMobileViewport({
+            height: Math.round(vv.height),
+            offsetTop: Math.max(0, Math.round(vv.offsetTop)),
+          });
+        } else {
+          setMobileViewport({
+            height: window.innerHeight,
+            offsetTop: 0,
+          });
+        }
+      });
+    };
+
+    syncViewport();
+
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", syncViewport);
+    vv?.addEventListener("scroll", syncViewport);
+    window.addEventListener("resize", syncViewport);
+    mq.addEventListener("change", syncViewport);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      vv?.removeEventListener("resize", syncViewport);
+      vv?.removeEventListener("scroll", syncViewport);
+      window.removeEventListener("resize", syncViewport);
+      mq.removeEventListener("change", syncViewport);
+      document.body.style.overflow = prevBodyOverflow;
+    };
+  }, [open]);
+
+  /* keep scrolled to the latest message (also when keyboard resizes mobile viewport) */
   useEffect(() => {
     const el = listRef.current;
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
-  }, [messages, typing, open]);
+  }, [messages, typing, open, mobileViewport?.height]);
 
   const [isVisible, setIsVisible] = useState(true);
   const [isIdle, setIsIdle] = useState(false);
@@ -609,11 +666,20 @@ export default function ChatWidget() {
       {open && (
         <section
           aria-label="Trevolk support chat"
-          className="animate-window-in fixed inset-0 z-50 flex sm:inset-auto sm:right-5 sm:bottom-[92px] sm:h-[min(640px,calc(100dvh-120px))] sm:w-[396px]"
+          style={
+            mobileViewport
+              ? {
+                  top: `${mobileViewport.offsetTop}px`,
+                  height: `${mobileViewport.height}px`,
+                  bottom: "auto",
+                }
+              : undefined
+          }
+          className="animate-window-in fixed inset-0 z-50 flex overscroll-contain sm:inset-auto sm:right-5 sm:bottom-[92px] sm:h-[min(640px,calc(100dvh-120px))] sm:w-[396px]"
         >
-          <div className="flex h-full w-full flex-col overflow-hidden border border-line bg-paper shadow-[0_24px_60px_-16px_rgba(20,46,35,0.35)] sm:rounded-xl">
+          <div className="flex h-full min-h-0 w-full flex-col overflow-hidden border border-line bg-paper shadow-[0_24px_60px_-16px_rgba(20,46,35,0.35)] sm:rounded-xl">
             {/* header */}
-            <header className="bg-pine-900 px-4 py-3.5 text-cream">
+            <header className="shrink-0 bg-pine-900 px-4 pt-[max(0.875rem,env(safe-area-inset-top))] pb-3.5 text-cream sm:py-3.5">
               <div className="flex items-center gap-3">
                 <div className="flex -space-x-2">
                   <BotAvatar />
@@ -652,10 +718,33 @@ export default function ChatWidget() {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  aria-label="Minimize chat"
+                  aria-label="Close chat"
+                  title="Close chat"
                   className="grid size-8 place-items-center rounded-lg text-pine-200 transition hover:bg-pine-800 hover:text-cream"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    className="sm:hidden"
+                  >
+                    <path
+                      d="M6 6l12 12M18 6 6 18"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    className="hidden sm:block"
+                  >
                     <path d="M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                   </svg>
                 </button>
@@ -664,7 +753,7 @@ export default function ChatWidget() {
 
             {/* persistent escalation strip */}
             {escalated && (
-              <div className="flex items-center gap-2 border-b border-honey-200 bg-honey-50 px-4 py-2 text-[11px] text-honey-700">
+              <div className="flex shrink-0 items-center gap-2 border-b border-honey-200 bg-honey-50 px-4 py-2 text-[11px] text-honey-700">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path
                     d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"
@@ -682,7 +771,7 @@ export default function ChatWidget() {
             <div
               ref={listRef}
               aria-live="polite"
-              className="chat-scroll flex-1 space-y-2 overflow-y-auto px-3.5 py-4"
+              className="chat-scroll min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain px-3.5 py-4"
             >
               <div className="flex justify-center">
                 <span className="rounded-full border border-line bg-cream px-2.5 py-0.5 text-[10px] font-medium text-ink-soft">
@@ -748,7 +837,7 @@ export default function ChatWidget() {
 
             {/* quick replies */}
             {quickReplies.length > 0 && !typing && (
-              <div className="flex flex-wrap gap-1.5 px-3.5 pb-2">
+              <div className="flex shrink-0 flex-wrap gap-1.5 px-3.5 pb-2">
                 {quickReplies.map((chip) => (
                   <button
                     key={chip}
@@ -768,7 +857,7 @@ export default function ChatWidget() {
 
             {/* error strip */}
             {errorText && (
-              <div className="mx-3.5 mb-2 flex items-center gap-2 rounded-lg border border-rust-500/30 bg-rust-50 px-3 py-2 text-[11px] text-rust-600">
+              <div className="mx-3.5 mb-2 flex shrink-0 items-center gap-2 rounded-lg border border-rust-500/30 bg-rust-50 px-3 py-2 text-[11px] text-rust-600">
                 <span className="flex-1">{errorText}</span>
                 <button
                   type="button"
@@ -796,7 +885,7 @@ export default function ChatWidget() {
                 if (isSubmitting || sendingRef.current || !input.trim()) return;
                 send(input);
               }}
-              className="border-t border-line bg-cream p-3"
+              className="shrink-0 border-t border-line bg-cream px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-3"
             >
               <div className="flex items-center gap-2">
                 <input
@@ -808,7 +897,7 @@ export default function ChatWidget() {
                     escalated ? "Write to the care team…" : "Ask about an order, shipping…"
                   }
                   aria-label="Type your message"
-                  className="min-w-0 flex-1 rounded-lg border border-line bg-paper px-3.5 py-2.5 text-[13px] text-ink placeholder:text-ink-soft/70 focus:border-pine-500 focus:ring-2 focus:ring-pine-500/25 focus:outline-none"
+                  className="min-w-0 flex-1 rounded-lg border border-line bg-paper px-3.5 py-2.5 text-base text-ink placeholder:text-ink-soft/70 focus:border-pine-500 focus:ring-2 focus:ring-pine-500/25 focus:outline-none sm:text-[13px]"
                 />
                 <button
                   type="submit"
@@ -858,13 +947,13 @@ export default function ChatWidget() {
         </div>
       )}
 
-      {/* launcher */}
+      {/* launcher (hidden on mobile while chat is open so it never overlaps the composer) */}
       <button
         type="button"
         onClick={() => (open ? setOpen(false) : openWidget())}
         aria-label={open ? "Close support chat" : "Open support chat"}
-        className={`group fixed right-5 bottom-5 z-50 grid size-14 place-items-center rounded-full text-cream shadow-[0_10px_30px_-8px_rgba(20,46,35,0.55)] transition-transform duration-200 hover:scale-105 active:scale-95 ${
-          open ? "bg-pine-800" : "launcher-ring bg-pine-700"
+        className={`group fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 size-14 place-items-center rounded-full text-cream shadow-[0_10px_30px_-8px_rgba(20,46,35,0.55)] transition-transform duration-200 hover:scale-105 active:scale-95 sm:bottom-5 ${
+          open ? "hidden bg-pine-800 sm:grid" : "launcher-ring grid bg-pine-700"
         }`}
       >
         {unread > 0 && !open && (
